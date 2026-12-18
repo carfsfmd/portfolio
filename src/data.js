@@ -12,7 +12,7 @@ export const profile = {
   location: 'Porto, Portugal',
   email: 'carlos.f.diogo@gmail.com',
   github: 'https://github.com/carfsfmd',
-  linkedin: 'https://www.linkedin.com/in/carlos-diogo-92b060269/',
+  linkedin: 'https://www.linkedin.com/in/carfsfmd/',
     intro:
     "I started programming at 14, driven by curiosity and a desire to understand how technology works. That interest led me to Computer Engineering at FEUP, where I focus on building dependable software for situations where reliability matters.",
   bio: "I am particularly interested in healthcare, aerospace and automotive technology because they share a commitment to careful design, rigorous testing and safety. I bring those principles to projects such as FisioFinder, a rehabilitation platform, and INFOCUIDA, a service for informal caregivers. I have also developed low-code business applications with Microsoft Power Platform and received two CodeSpring hackathon awards with my teams. Outside software, I play guitar, practise taekwondo and teach, all of which continue to shape how I learn and work.",
