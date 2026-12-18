@@ -236,7 +236,7 @@ export function Item({
 
   if (!expandable) {
     return (
-      <article className="cv-item cv-item--static">
+      <article className="cv-item cv-item--static spot">
         <div className="cv-item__head">
           <div className="cv-item__lead">
             {logoMark}
@@ -257,7 +257,7 @@ export function Item({
   }
 
   return (
-    <article className="cv-item">
+    <article className="cv-item spot" data-open={open}>
       <button
         className="cv-item__trigger"
         onClick={onToggle}
@@ -360,7 +360,10 @@ export default function CV() {
     <section className="cv-page">
       <header className="cv-page__head">
         <div className="cv-page__title-row">
-          <h1 className="cv-page__title">CV</h1>
+          <div>
+            <p className="page-kicker mono">// 03 · operator record</p>
+            <h1 className="cv-page__title">CV</h1>
+          </div>
           <div className="cv-downloads" aria-label="Download CV">
             <a
               className="cv-download"

@@ -3,7 +3,7 @@
 }
 
 .projects-page__title {
-  font-family: var(--sans);
+  font-family: var(--display);
   font-size: clamp(2.4rem, 7vw, 4.8rem);
   font-weight: 700;
   line-height: 0.95;

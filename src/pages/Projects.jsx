@@ -19,6 +19,7 @@ export default function Projects() {
 
   return (
     <section className="projects-page">
+      <p className="page-kicker mono">// 02 · module index</p>
       <h1 className="projects-page__title">Selected projects</h1>
       <p className="projects-page__lead">
         A selection of academic, personal and collaborative work. Open a project

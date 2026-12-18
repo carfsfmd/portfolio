@@ -3,7 +3,7 @@
 }
 
 .cv-page__title {
-  font-family: var(--sans);
+  font-family: var(--display);
   font-size: clamp(2.4rem, 7vw, 4.8rem);
   font-weight: 700;
   line-height: 0.95;
@@ -28,9 +28,9 @@
   width: 38px;
   height: 38px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius);
   color: var(--accent);
-  background: var(--surface);
+  background-color: var(--surface);
   box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 5%, transparent);
   transition: color 0.15s ease, background-color 0.15s ease,
     border-color 0.15s ease, transform 0.15s ease;
@@ -74,8 +74,8 @@
 .cv-page__contact span {
   padding: 4px 10px;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
+  border-radius: 2px;
+  background-color: var(--surface);
 }
 
 .cv-section {
@@ -94,14 +94,14 @@
 .cv-item {
   padding: 18px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
+  border-radius: var(--radius);
+  background-color: var(--surface);
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .cv-item:not(.cv-item--static):hover {
   border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
-  background: var(--surface-strong);
+  background-color: var(--surface-strong);
 }
 
 .cv-item__trigger {
@@ -208,7 +208,7 @@
 }
 
 .cv-item__points li::before {
-  content: '-';
+  content: '▹';
   position: absolute;
   left: 0;
   color: var(--ink-faint);
@@ -238,7 +238,7 @@
   width: 100%;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: var(--accent-soft);
   cursor: pointer;
@@ -258,7 +258,7 @@
   top: 50%;
   transform: translate(-50%, -50%);
   padding: 9px 15px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--bg);
   color: var(--ink);
   font-size: 0.72rem;
@@ -278,7 +278,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--accent-soft);
 }
 
@@ -308,7 +308,7 @@
 .cv-gallery__zoom {
   display: block;
   width: 100%;
-  border-radius: 8px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: var(--accent-soft);
   cursor: zoom-in;
@@ -320,7 +320,7 @@
   height: auto;
   aspect-ratio: var(--gallery-ratio, 16 / 10);
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--accent-soft);
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
@@ -357,7 +357,7 @@
   max-height: min(74vh, 860px);
   width: auto;
   height: auto;
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--bg);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
 }
@@ -388,7 +388,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
@@ -452,4 +452,113 @@
     flex-direction: column;
     gap: 4px;
   }
+}
+
+/* ---- Critical-systems skin ---- */
+.page-kicker {
+  margin-bottom: 12px;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cv-page__title {
+  letter-spacing: -0.03em;
+}
+
+.cv-item,
+.project-row {
+  position: relative;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.cv-item::before,
+.project-row::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  transform: scaleY(0);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cv-item:not(.cv-item--static):hover::before,
+.cv-item[data-open='true']::before,
+.project-row:hover::before,
+.project-row[data-open='true']::before {
+  transform: scaleY(1);
+}
+
+.cv-item__title {
+  font-family: var(--display);
+  font-size: 1.08rem;
+}
+
+.cv-item:not(.cv-item--static):hover .cv-item__title,
+.cv-item[data-open='true'] .cv-item__title {
+  color: var(--accent);
+}
+
+.cv-item__sign,
+.project-row__sign {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font-size: 0.8rem;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.3s ease;
+}
+
+.cv-item[data-open='true'] .cv-item__sign,
+.project-row[data-open='true'] .project-row__sign {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: rotate(180deg);
+}
+
+.cv-item__points li::before {
+  color: var(--accent);
+}
+
+.cv-item__meta,
+.project-row__meta {
+  font-size: 0.76rem;
+  color: var(--ink-faint);
+}
+
+.cv-page__contact a:hover {
+  border-color: var(--accent);
+}
+
+.cv-section__count {
+  color: var(--blue);
+}
+
+.entry-logo {
+  border-radius: var(--radius);
+}
+
+/* collapsed rows: drop the inner padding so the 0fr track is truly 0 */
+.cv-item__detail:not([data-open='true']) .cv-item__detail__inner,
+.project-row__detail:not([data-open='true']) .project-row__detail__inner {
+  margin-top: 0;
+  padding-bottom: 0;
+}
+
+.cv-item__detail__inner,
+.project-row__detail__inner {
+  transition: visibility 0s linear 0.34s, margin-top 0.34s ease, padding-bottom 0.34s ease;
+}
+
+.cv-item__detail[data-open='true'] .cv-item__detail__inner,
+.project-row__detail[data-open='true'] .project-row__detail__inner {
+  transition: visibility 0s linear 0s, margin-top 0.34s ease, padding-bottom 0.34s ease;
 }
