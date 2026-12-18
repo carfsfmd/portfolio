@@ -1,5 +1,5 @@
 .clock {
-  font-size: 0.82rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
   color: var(--ink-faint);
-  padding-top: 4px;
 }
