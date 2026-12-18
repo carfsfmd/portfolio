@@ -1,0 +1,213 @@
+.board__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+}
+
+.board__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 14px;
+}
+
+.board__pcb {
+  fill: color-mix(in srgb, var(--bg-2) 80%, transparent);
+  stroke: var(--line-strong);
+}
+
+.board__hole {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  opacity: 0.6;
+}
+
+.board__bus path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 22%, transparent);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease;
+}
+
+.board__bus.is-live path {
+  stroke: var(--accent);
+  stroke-dasharray: 6 10;
+  animation: board-flow 0.9s linear infinite;
+  filter: drop-shadow(0 0 3px var(--accent));
+}
+
+.board__bus.is-live path:nth-child(2) {
+  animation-duration: 1.3s;
+}
+
+.board__bus.is-live path:nth-child(3) {
+  animation-duration: 0.7s;
+  stroke: var(--blue);
+  filter: drop-shadow(0 0 3px var(--blue));
+}
+
+@keyframes board-flow {
+  to { stroke-dashoffset: -32; }
+}
+
+.board__cap {
+  fill: var(--surface-strong);
+  stroke: var(--line-strong);
+}
+
+.board__silk {
+  fill: var(--ink-faint);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+}
+
+.board__chip {
+  cursor: pointer;
+  outline: none;
+}
+
+.board__pins rect {
+  fill: var(--ink-faint);
+  transition: fill 0.2s ease;
+}
+
+.board__die {
+  fill: var(--surface-strong);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+  transition: stroke 0.2s ease, fill 0.2s ease, filter 0.25s ease;
+}
+
+.board__core {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-dasharray: 3 3;
+}
+
+.board__notch {
+  fill: var(--line-strong);
+}
+
+.board__name {
+  fill: var(--ink);
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.board__code {
+  fill: var(--ink-faint);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+}
+
+.board__chip:hover .board__die,
+.board__chip:focus-visible .board__die,
+.board__chip.is-active .board__die {
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 50%, transparent));
+}
+
+.board__chip.is-active .board__pins rect {
+  fill: var(--accent);
+}
+
+.board__chip.is-active .board__core {
+  stroke: var(--accent);
+  animation: board-flow 2s linear infinite;
+}
+
+.board__chip.is-active .board__name {
+  fill: var(--accent);
+}
+
+.board__chip--q.is-active .board__die,
+.board__chip--q:hover .board__die {
+  stroke: var(--blue);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--blue) 50%, transparent));
+}
+
+.board__chip--q.is-active .board__pins rect {
+  fill: var(--blue);
+}
+
+.board__chip--q.is-active .board__name {
+  fill: var(--blue);
+}
+
+.board__readout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 26px 22px;
+  border-left: 1px solid var(--line);
+  min-width: 0;
+}
+
+.board__readout-code {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+.board__readout-title {
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+  animation: board-in 0.4s ease both;
+}
+
+.board__readout-body {
+  color: var(--ink-soft);
+  line-height: 1.7;
+  animation: board-in 0.5s ease 0.05s both;
+}
+
+.board__readout-cta {
+  align-self: flex-start;
+}
+
+@keyframes board-in {
+  from { opacity: 0; transform: translateY(6px); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.board__selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.board__selector button {
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.board__selector button:hover,
+.board__selector button.is-active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .board__grid {
+    grid-template-columns: 1fr;
+  }
+  .board__readout {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
