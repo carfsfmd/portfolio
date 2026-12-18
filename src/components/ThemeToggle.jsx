@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react'
 import './ThemeToggle.css'
 
+// Dark ("control room") is the default; light is the "blueprint" variant.
 function getInitialTheme() {
-  const stored = window.localStorage.getItem('theme')
-  if (stored === 'light' || stored === 'dark') return stored
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  try {
+    const stored = window.localStorage.getItem('theme')
+    if (stored === 'light' || stored === 'dark') return stored
+  } catch {
+    // storage unavailable
+  }
+  return 'dark'
 }
 
 export default function ThemeToggle() {
@@ -19,16 +24,20 @@ export default function ThemeToggle() {
     }
   }, [theme])
 
+  const next = theme === 'dark' ? 'light' : 'dark'
+
   return (
     <button
       className="theme-toggle"
-      onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      onClick={() => setTheme(next)}
+      aria-label={`Switch to ${next} mode`}
       aria-pressed={theme === 'dark'}
-      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      title={`Switch to ${next} mode`}
     >
-      <span className="theme-toggle__icon" aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
-      <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+      <span className="theme-toggle__track" data-theme={theme} aria-hidden="true">
+        <span className="theme-toggle__knob" />
+      </span>
+      <span className="mono">{theme === 'dark' ? 'NIGHT_OPS' : 'BLUEPRINT'}</span>
     </button>
   )
 }
